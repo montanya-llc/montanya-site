@@ -58,6 +58,7 @@
   .muted { color: var(--muted); }
 
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 24px; }
+  h2.section { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.12em; margin: 48px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   .card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 3px; padding: 16px; }
   .card h2 { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px; }
   .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
@@ -82,7 +83,7 @@
 
   <section class="hero">
     <h1>Tools</h1>
-    <p class="muted">Small utilities for internal use. Each one runs in your browser; nothing you type is uploaded.</p>
+    <p class="muted">Small utilities for internal use. Browser tools run entirely in your browser; nothing you type is uploaded.</p>
   </section>
 
   <div class="grid">
@@ -95,6 +96,15 @@
       <h2>Encrypted QR</h2>
       <p>Encrypt a note with a key you generate or one you already use. You get two QR codes: the key and the encrypted note. Both are needed to read it, and any text works, not just capital letters.</p>
       <a class="open" href="encrypted_qr.html">Open tool &rarr;</a>
+    </div>
+  </div>
+
+  <h2 class="section">Downloadable scripts</h2>
+  <div class="grid">
+    <div class="card">
+      <h2>4&times;6 label converter</h2>
+      <p>Turns an image into a black-and-white 4&times;6 PDF or PNG for thermal label printers. Needs Python 3 and Pillow (<code>pip install pillow</code>).</p>
+      <a class="open" href="label_bw.py" download>Download script &darr;</a>
     </div>
   </div>
 
