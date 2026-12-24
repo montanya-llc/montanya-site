@@ -5,7 +5,9 @@ from pathlib import Path
 def convert():
     src = filedialog.askopenfilename()
     if not src: return
-    im = ImageOps.pad(Image.open(src).convert("L"), (812, 1218), Image.LANCZOS, color=255)
+    im = Image.open(src).convert("L")
+    size = (1218, 812) if im.width > im.height else (812, 1218)
+    im = ImageOps.pad(im, size, Image.LANCZOS, color=255) if fmt.get() == "pdf" else ImageOps.contain(im, size, Image.LANCZOS)
     im = ImageEnhance.Sharpness(im).enhance(1.6).point(lambda v: round((v - 62) * 255 / 164))
     p = Path(src)
     im.convert("1").save(p.with_name(f"bw-{p.stem}.{fmt.get()}"), dpi=(203, 203), resolution=203)
